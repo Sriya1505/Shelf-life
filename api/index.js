@@ -20,9 +20,12 @@ module.exports = async (req, res) => {
     await connectDB(env.mongoUri);
   } catch (err) {
     console.error('[api] MongoDB connection failed:', err.message);
+    const isAuth = /bad auth|authentication failed/i.test(err.message);
     return res.status(503).json({
       success: false,
-      message: 'Could not connect to MongoDB. Check Atlas Network Access (allow 0.0.0.0/0) and credentials.',
+      message: isAuth
+        ? 'MongoDB authentication failed (bad auth). Verify your Atlas Database Access username/password in MONGODB_URI (remove < > brackets and URL-encode special characters).'
+        : 'Could not connect to MongoDB. Check Atlas Network Access (allow 0.0.0.0/0) and credentials.',
       data: null,
     });
   }
