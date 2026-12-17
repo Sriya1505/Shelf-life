@@ -128,37 +128,41 @@ In `client/`, `.env.example` leaves `VITE_API_URL` blank so Vite proxies `/api` 
 
 ---
 
+
 ## Running the App
 
-1. **Seed demo data** (creates household **Flat 4B**, 3 users, 25 active items, 8 monthly history items, and 12 recipes; safe to re-run):
+### 1. Start the backend API
 
 ```bash
 cd server
-npm run seed
-```
-
-2. **Start the backend API** (Terminal 1):
-
-```bash
-cd server
+npm install
 npm run dev
 ```
 
-3. **Start the React frontend** (Terminal 2):
+### 2. Start the React frontend
+
+Open another terminal:
 
 ```bash
 cd client
+npm install
 npm run dev
 ```
 
-4. Open `http://localhost:5173` in your browser.
+### 3. Open the application
 
-### Demo Login Credentials (from `server/src/seed/data.js`)
-- **Household**: Flat 4B (Invite code: `DEMO42`)
-- **Owner**: `aarav@shelflife.dev` / `Password123!`
-- **Members**: `priya@shelflife.dev` / `Password123!`, `rohan@shelflife.dev` / `Password123!`
+Visit `http://localhost:5173` in your browser.
+
+## Authentication
+
+ShelfLife supports secure user registration and login.
+
+- Create a new account using your name, email and password.
+- Log in using your registered credentials.
+- Create a household or join an existing household using an invite code.
 
 ---
+
 
 ## API Overview
 
