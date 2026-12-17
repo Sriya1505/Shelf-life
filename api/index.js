@@ -5,13 +5,14 @@ const env = require('../server/src/config/env');
 const app = createApp();
 
 module.exports = async (req, res) => {
-  if (req.url === '/api/health') {
+  const pathOnly = (req.url || '').split('?')[0];
+  if (pathOnly === '/api/health') {
     return app(req, res);
   }
-  if (!process.env.MONGO_URI) {
+  if (!process.env.MONGO_URI && !process.env.MONGODB_URI) {
     return res.status(503).json({
       success: false,
-      message: 'MONGO_URI environment variable is not configured on this deployment',
+      message: 'MONGO_URI (or MONGODB_URI) environment variable is not configured on this deployment',
       data: null,
     });
   }
