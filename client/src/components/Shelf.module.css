@@ -1,0 +1,84 @@
+.shelf + .shelf {
+  margin-top: var(--space-7);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.head h2 {
+  font-size: var(--step-3);
+  font-stretch: 125%;
+  font-weight: 300;
+}
+
+.count {
+  color: var(--brine-soft);
+  font-size: var(--step--1);
+}
+
+/*
+ * Jars stand on the shelf edge. Each slot draws its own piece of the edge and
+ * slots sit edge-to-edge (no column gap), so the line is continuous per row.
+ * The filler stretches to finish the last row.
+ */
+.board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  row-gap: var(--space-6);
+}
+
+.slot,
+.filler {
+  border-bottom: var(--shelf-edge);
+  padding: var(--space-3) var(--space-2) 0;
+  max-width: none;
+}
+
+.slot {
+  flex: 1 0 auto;
+  min-width: 170px;
+  max-width: 320px;
+}
+
+.filler {
+  flex: 1000 1 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-5) 0 var(--space-3);
+  border-bottom: var(--shelf-edge);
+  color: var(--brine-soft);
+}
+
+/* Mobile: one long shelf, scroll sideways, snap to jars. */
+@media (max-width: 720px) {
+  .board {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--space-2);
+    padding-bottom: 2px;
+    /* room for the "More" menu */
+    padding-top: var(--space-2);
+  }
+  .slot {
+    flex: 0 0 auto;
+    width: 72vw;
+    max-width: 280px;
+    scroll-snap-align: start;
+  }
+  .filler {
+    flex: 0 0 var(--space-4);
+  }
+}

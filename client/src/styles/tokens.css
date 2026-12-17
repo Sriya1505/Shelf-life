@@ -1,0 +1,70 @@
+/* ShelfLife design tokens - concept: "the fridge door".
+   Every colour has a job; see styles/README.md. */
+
+:root {
+  /* Palette (named, exact) */
+  --frost: #eaf2f2; /* page background: inside of the fridge door */
+  --enamel: #fbfcfa; /* surfaces: jars, panels, inputs */
+  --brine: #16323a; /* text, rules, shelf edges, focus ring */
+  --chard: #2e7d52; /* fresh */
+  --amber: #e29a1e; /* use soon (fill/accents only - see --amber-ink for text) */
+  --tomato: #c8372d; /* expired */
+  --tape: #ebd98f; /* masking tape: claim labels, invite code */
+
+  /* Derived, for text contrast on Enamel/Frost (WCAG AA >= 4.5:1) */
+  --brine-soft: #4a6870; /* secondary text, ~5.6:1 on Enamel */
+  --amber-ink: #8a5a00; /* amber-family text, ~5.9:1 on Enamel */
+  --chard-ink: #24663f;
+  --tomato-ink: #a82a21;
+  --rule: #c9d8d8; /* hairlines */
+  --frost-deep: #dbe8e8; /* hover/pressed surface */
+
+  /* Status mapping */
+  --status-fresh: var(--chard);
+  --status-soon: var(--amber);
+  --status-expired: var(--tomato);
+
+  /* Type families */
+  --font-display: 'Anybody', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* Modular scale, ratio 1.25, base 17px */
+  --step--2: 0.68rem;
+  --step--1: 0.85rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.328rem;
+  --step-2: 1.66rem;
+  --step-3: 2.075rem;
+  --step-4: 2.594rem;
+  --step-5: 3.242rem;
+
+  --leading-body: 1.6;
+  --leading-tight: 1.05;
+  --measure: 68ch;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radius scale, used with intent */
+  --radius-none: 0; /* shelves, tape, labels */
+  --radius-sm: 3px; /* inputs, buttons */
+  --radius-jar: 10px 10px 2px 2px; /* jar shoulders on top, flat base on the shelf */
+
+  /* Lines & depth */
+  --shelf-edge: 6px solid var(--brine);
+  --hairline: 1px solid var(--rule);
+  --paper-shadow: 0 1px 0 rgba(22, 50, 58, 0.08), 0 3px 6px -2px rgba(22, 50, 58, 0.25);
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --dur-press: 220ms;
+
+  --content-width: 1180px;
+}

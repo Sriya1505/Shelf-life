@@ -1,0 +1,166 @@
+/* Desktop: a horizontal ruler. Expired zone is a bit wider, days are equal. */
+.ruler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.25fr) repeat(var(--days), minmax(118px, 1fr));
+  border-top: 6px solid var(--brine);
+  overflow-x: auto;
+}
+
+.zone {
+  border-left: 1px solid var(--rule);
+  min-height: 320px;
+  padding: 0 var(--space-2) var(--space-4);
+  max-width: none;
+}
+
+.zone:first-child {
+  border-left: 0;
+}
+
+.tick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) 0 var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: var(--hairline);
+}
+
+/* the ruler tick mark */
+.tick::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--space-2) - 1px);
+  width: 2px;
+  height: 14px;
+  background: var(--brine);
+}
+
+.zone:first-child .tick::before {
+  display: none;
+}
+
+.day {
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  font-weight: 700;
+  font-size: var(--step-0);
+}
+
+.date {
+  font-size: var(--step--1);
+  color: var(--brine-soft);
+}
+
+.expired {
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(200, 55, 45, 0.06) 10px 12px);
+}
+
+.expired .day {
+  color: var(--tomato-ink);
+}
+
+.soon .tick {
+  border-bottom: 3px solid var(--amber);
+}
+
+.none {
+  margin: 0;
+  color: var(--rule);
+  font-size: var(--step-2);
+  text-align: center;
+}
+
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-2) var(--space-2);
+  background: var(--enamel);
+  border-left: 3px solid var(--brine);
+  max-width: none;
+}
+
+.name {
+  font-size: var(--step-1);
+  line-height: 1.05;
+}
+
+.meta {
+  font-size: var(--step--1);
+  color: var(--brine-soft);
+}
+
+.conflict {
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--tomato-ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.item :global(.btn-sm) {
+  min-height: 30px;
+  padding: 2px var(--space-2);
+}
+
+/* Mobile: vertical timeline - same zones, top to bottom. */
+@media (max-width: 760px) {
+  .ruler {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 6px solid var(--brine);
+    overflow: visible;
+  }
+  .zone {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--space-3);
+    min-height: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: var(--space-3) 0 var(--space-3) var(--space-3);
+  }
+  .zone:first-child {
+    border-top: 0;
+  }
+  .tick {
+    border-bottom: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .soon .tick {
+    border-bottom: 0;
+  }
+  .tick::before {
+    top: 0.55em;
+    left: calc(-1 * var(--space-3) - 6px);
+    width: 14px;
+    height: 2px;
+    display: block;
+  }
+  .zone:first-child .tick::before {
+    display: block;
+  }
+  .none {
+    text-align: left;
+    font-size: var(--step-0);
+  }
+}
