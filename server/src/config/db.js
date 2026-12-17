@@ -11,7 +11,7 @@ async function connectDB(uri = env.mongoUri) {
   }
   if (!connectPromise) {
     connectPromise = (async () => {
-      await mongoose.connect(uri);
+      await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
       // Make sure indexes (unique email, TTL on consumedAt, ...) exist before we serve traffic.
       await Promise.all(Object.values(mongoose.models).map((m) => m.syncIndexes()));
       return mongoose.connection;

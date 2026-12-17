@@ -16,6 +16,15 @@ module.exports = async (req, res) => {
       data: null,
     });
   }
-  await connectDB(env.mongoUri);
+  try {
+    await connectDB(env.mongoUri);
+  } catch (err) {
+    console.error('[api] MongoDB connection failed:', err.message);
+    return res.status(503).json({
+      success: false,
+      message: 'Could not connect to MongoDB. Check Atlas Network Access (allow 0.0.0.0/0) and credentials.',
+      data: null,
+    });
+  }
   return app(req, res);
 };
