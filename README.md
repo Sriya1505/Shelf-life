@@ -247,19 +247,13 @@ All responses use the envelope `{ success, message, data }` (plus `errors` on va
 
 **Live app:** [https://shelf-life-ecru.vercel.app/](https://shelf-life-ecru.vercel.app/)
 
-**Demo video:** {{LOOM_OR_YOUTUBE_LINK}}
+| Dashboard (shelves) <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1935eccd-0aaa-4ca1-aec3-e6dc91a263f1" />
 
-| Dashboard (shelves) | Expiry Radar |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Expiry Radar](docs/screenshots/radar.png) |
+| Expiry Radar | <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/06c92f80-abe5-49ef-b13a-5431322ee7cd" />
 
-| Claim flow | Recipe suggestions |
-|---|---|
-| ![Claim](docs/screenshots/claim.png) | ![Recipes](docs/screenshots/recipes.png) |
+| Waste report | <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/d9d3ead8-77c5-4a53-bf23-d0d90b8deb88" />
 
-| Waste report |
-|---|
-| ![Waste report](docs/screenshots/report.png) |
+
 
 ## Testing
 
