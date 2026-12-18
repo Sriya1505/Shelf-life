@@ -315,39 +315,37 @@ Latest verified run: radar helper unit tests passing and a clean Vite production
 
 I used the **Code0 VS Code extension** throughout development for understanding the codebase, building endpoints and components, debugging, refactoring, and writing tests. I gave it structured prompts (CONTEXT / TASK / CONSTRAINTS / OUTPUT) and treated every output as a draft to review.
 
-**What I did not delegate:** core architecture decisions, security boundaries (household scoping, JWT handling, never trusting client-supplied owner/household fields), and final verification of behavior. The full prompt-by-prompt record is in [docs/code0-log.md](docs/code0-log.md).
+**What I did not delegate:** core architecture decisions, security boundaries (household scoping, JWT handling, never trusting client-supplied owner/household fields), and final verification of behavior. The full prompt-by-prompt record is in [docs/code0-log.md](https://github.com/Sriya1505/Shelf-life/blob/main/docs/code0-log.md).
 
-### Activity 1: {{TITLE, e.g. Reviewing the data model and household scoping}}
+### Activity 1: Reviewing the data model and household scoping
 
-- **How Code0 helped:** {{what you asked and what it produced}}
-- **What I verified independently:** {{e.g. checked that every query filters by household}}
-- **Outcome:** {{what changed in the final code}}
+- **How Code0 helped:** I gave it my Mongoose schemas (User, Household, Item, Recipe) and asked it to review indexes, household-scoping risks, and the TTL index on `consumedAt` before changing anything.
+- **What I verified independently:** I read every item query to confirm it filters by the authenticated user's household, and checked in MongoDB Compass that stored items carry the right `household`. I tested with another household's token and confirmed a `404` response.
+- **Outcome:** Household comes only from the authenticated user, never the request body, and cross-household access returns `404` (covered by `authorization.test.js`).
 
-### Activity 2: {{TITLE, e.g. Atomic claim endpoint}}
+### Activity 2: Atomic claim endpoint
 
-- **How Code0 helped:** {{...}}
-- **What I verified independently:** {{e.g. fired two simultaneous claims; exactly one returned 200}}
-- **Outcome:** {{...}}
+- **How Code0 helped:** I asked it to implement `PATCH /api/items/:id/claim` as a single atomic `findOneAndUpdate` filtered on `claimedBy: null`, distinguishing `404` from `409`.
+- **What I verified independently:** I fired two simultaneous claims and confirmed exactly one returned `200` and the other `409`, then encoded this as a `Promise.all` race test in `claim.test.js`.
+- **Outcome:** Race-safe claiming, with optimistic UI and automatic rollback on `409` in the React client.
 
-### Activity 3: {{TITLE, e.g. Recipe-ranking aggregation pipeline}}
+### Activity 3: Recipe-ranking aggregation pipeline
 
-- **How Code0 helped:** {{...}}
-- **What I verified independently:** {{e.g. compared output to hand-computed results on seed data}}
-- **Outcome:** {{...}}
+- **How Code0 helped:** I asked it to build the pipeline behind `/api/recipes/suggestions`, scoring recipes by ingredient match ratio with a bonus for items expiring within 3 days, and to explain each stage.
+- **What I verified independently:** I compared the ranked output against hand-computed matches on the seed data, and checked case-insensitive matching and missing-ingredient output.
+- **Outcome:** Ranked suggestions showing matched, urgent, and missing ingredients, tested in `recipes-report.test.js`.
 
-### Activity 4: {{TITLE, e.g. Debugging timezone/expiry logic}}
+### Activity 4: Timezone-safe expiry logic
 
-- **How Code0 helped:** {{...}}
-- **What I verified independently:** {{...}}
-- **Outcome:** {{...}}
+- **How Code0 helped:** I used it to debug and refactor expiry calculations so items are compared by calendar date in `APP_TIMEZONE` instead of raw UTC timestamps, and to structure `runExpiryUpdate` so it can be tested without waiting for cron.
+- **What I verified independently:** I tested dates around midnight in Asia/Kolkata vs. UTC and confirmed status transitions (Fresh → Use soon → Expired).
+- **Outcome:** Timezone-safe date helpers in `utils/dates.js`, covered by `expiry.test.js`.
 
-### Activity 5: {{TITLE, e.g. Writing and hardening tests}}
+### Activity 5: Writing and hardening tests
 
-- **How Code0 helped:** {{...}}
-- **What I verified independently:** {{e.g. deliberately broke the code to confirm tests fail}}
-- **Outcome:** {{...}}
-
-**Where Code0 needed correction:** {{one honest example where its output was wrong or incomplete and how you fixed it}}
+- **How Code0 helped:** I asked it to generate Jest + Supertest + mongodb-memory-server tests for auth, validation, authorization, claiming, barcode lookup, and shopping list behavior.
+- **What I verified independently:** I ran the suite and deliberately broke the code (e.g. removed the household filter) to confirm the tests failed, and rewrote tests that passed for the wrong reason.
+- **Outcome:** A backend suite of {{N}} tests across 10 files that runs without an external MongoDB.
 
 ## Known Limitations
 
