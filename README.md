@@ -245,14 +245,21 @@ All responses use the envelope `{ success, message, data }` (plus `errors` on va
 
 ## Screenshots and Demo
 
-**Live app:** [https://shelf-life-ecru.vercel.app/](https://shelf-life-ecru.vercel.app/)
+## Screenshots and Demo
 
-| Dashboard (shelves) <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1935eccd-0aaa-4ca1-aec3-e6dc91a263f1" />
+**Live app:** https://shelf-life-ecru.vercel.app/
 
-| Expiry Radar | <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/06c92f80-abe5-49ef-b13a-5431322ee7cd" />
+### 1. Dashboard (Shelves)
 
-| Waste report | <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/d9d3ead8-77c5-4a53-bf23-d0d90b8deb88" />
+<img src="https://github.com/user-attachments/assets/1935eccd-0aaa-4ca1-aec3-e6dc91a263f1" width="900" alt="ShelfLife Dashboard" />
 
+### 2. Expiry Radar
+
+<img src="https://github.com/user-attachments/assets/06c92f80-abe5-49ef-b13a-5431322ee7cd" width="900" alt="Expiry Radar" />
+
+### 3. Waste Report
+
+<img src="https://github.com/user-attachments/assets/d9d3ead8-77c5-4a53-bf23-d0d90b8deb88" width="900" alt="Waste Report" />
 
 
 ## Testing
