@@ -307,16 +307,16 @@ Latest verified run: radar helper unit tests passing and a clean Vite production
 
 | Bug | Cause | Fix | How I verified |
 |---|---|---|---|
-| {{BUG_1_e.g. Items marked expired a day early / late}} | {{cause, e.g. comparing UTC timestamps with local calendar dates}} | {{fix, e.g. timezone-safe calendar-date helpers}} | `expiry.test.js` |
-| {{BUG_2}} | {{cause}} | {{fix}} | {{test or manual check}} |
-| {{BUG_3}} | {{cause}} | {{fix}} | {{test or manual check}} |
+| Items flipped to "Expired" a day early or late around midnight | Expiry dates were compared as raw UTC timestamps against the local calendar day (Asia/Kolkata) | Added timezone-safe calendar-date helpers in `utils/dates.js` and used them in the expiry job and radar queries | `expiry.test.js` covers Asia/Kolkata vs. UTC boundaries and the Fresh → Use soon → Expired transitions |
+| Two flatmates could claim the same item at the same moment | A read-then-write claim let both requests pass the "unclaimed" check | Replaced it with one atomic `findOneAndUpdate` filtered on `claimedBy: null`; the client rolls back and shows a message on `409` | `claim.test.js` runs concurrent claims with `Promise.all`: exactly one `200` and one `409` |
+| Item IDs from another household could be probed | Responses distinguished "forbidden" from "not found", which reveals that an ID exists | Scoped every query by the authenticated user's household and return `404` for other households' items | `authorization.test.js` checks cross-household `404` across item routes, lists, radar, and reports |
+| Refreshing a deep link (e.g. `/radar`) on the deployed site returned a 404 | Vercel looked for a static file at that path in a single-page app | Added a rewrite rule in `vercel.json` that serves `index.html` for all routes | Refreshed `/radar` and `/recipes` on the live deployment |
 
 ## AI Development Experience with Code0
 
 I used the **Code0 VS Code extension** throughout development for understanding the codebase, building endpoints and components, debugging, refactoring, and writing tests. I gave it structured prompts (CONTEXT / TASK / CONSTRAINTS / OUTPUT) and treated every output as a draft to review.
 
-**What I did not delegate:** core architecture decisions, security boundaries (household scoping, JWT handling, never trusting client-supplied owner/household fields), and final verification of behavior. The full prompt-by-prompt record is in [docs/code0-log.md](https://github.com/Sriya1505/Shelf-life/blob/main/docs/code0-log.md).
-
+**What I did not delegate:** core architecture decisions, security boundaries (household scoping, JWT handling, never trusting client-supplied owner/household fields), and final verification of behavior.
 ### Activity 1: Reviewing the data model and household scoping
 
 - **How Code0 helped:** I gave it my Mongoose schemas (User, Household, Item, Recipe) and asked it to review indexes, household-scoping risks, and the TTL index on `consumedAt` before changing anything.
